@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/loansController');
+const { authenticate, authorize } = require('../middleware/auth');
+router.use(authenticate);
+router.get('/', c.getAll);
+router.get('/alerts', c.getAlerts);
+router.get('/area-assets/:area_id', c.getAreaAssets);
+router.get('/asset-peripherals/:asset_id', c.getAssetPeripherals);
+router.get('/:id', c.getOne);
+router.post('/', c.create);
+router.put('/:id/approve', authorize('admin','almacen'), c.approve);
+router.put('/:id/activate', authorize('admin','almacen'), c.activate);
+router.put('/:id/reject', authorize('admin','almacen'), c.reject);
+router.put('/:id/return', authorize('admin','almacen'), c.returnLoan);
+module.exports = router;

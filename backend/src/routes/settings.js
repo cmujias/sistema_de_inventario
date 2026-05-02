@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const c = require('../controllers/settingsController');
+const { authenticate, authorize } = require('../middleware/auth');
+const upload = multer({ dest: './uploads/tmp/', limits: { fileSize: 2*1024*1024 }, fileFilter:(req,file,cb) => { if(file.mimetype.startsWith('image/')) cb(null,true); else cb(new Error('Solo imagenes')); }});
+router.use(authenticate);
+router.get('/', c.getAll);
+router.put('/', authorize('admin'), c.updateMany);
+router.post('/logo', authorize('admin'), upload.single('logo'), c.uploadLogo);
+module.exports = router;

@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const c = require('../controllers/reportsController');
+const { authenticate, authorize } = require('../middleware/auth');
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10*1024*1024 }});
+router.use(authenticate);
+router.get('/dashboard', c.getDashboard);
+router.get('/inventory', c.getInventoryReport);
+router.get('/movements', c.getMovementsReport);
+router.get('/equipment-profile/:id', c.getEquipmentProfile);
+router.get('/template', c.getTemplate);
+router.get('/movements-template', c.getMovementsTemplate);
+router.get('/area-inventory/:area_id', c.getAreaInventory);
+router.post('/import', authorize('admin','almacen'), upload.single('file'), c.importAssets);
+router.post('/import-movements', authorize('admin','almacen'), upload.single('file'), c.importMovements);
+module.exports = router;

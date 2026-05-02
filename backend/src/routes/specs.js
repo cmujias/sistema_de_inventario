@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router({ mergeParams: true });
+const c = require('../controllers/specsController');
+const { authenticate, authorize } = require('../middleware/auth');
+router.use(authenticate);
+router.get('/', c.getByAsset);
+router.post('/', authorize('admin','almacen'), c.addSpec);
+router.put('/', authorize('admin','almacen'), c.upsertSpecs);
+router.delete('/:spec_id', authorize('admin','almacen'), c.removeSpec);
+module.exports = router;
